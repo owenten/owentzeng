@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owen Tzeng</title>
+<meta name="description" content="Portfolio of Owen Tzeng games, video and visual work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c0f; --surface:#13151a; --line:#23262d;
+  --text:#ece9e4; --muted:#868a93; --accent:#b8c3ff;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,4vw,48px); --hh:72px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--text);font-family:var(--body);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{min-height:100svh}
+html{scroll-snap-type:y proximity}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding:26px var(--pad);background:linear-gradient(var(--bg) 40%,transparent)}
+.brand{font-family:var(--display);font-size:1.15rem;font-weight:500;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(16px,2.6vw,36px);flex-wrap:wrap}
+nav a{font-size:.95rem;color:var(--muted);padding-bottom:3px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--text)}
+nav a[aria-current="page"]{color:var(--text);border-color:var(--text)}
+
+/* pages */
+.page{min-height:100svh;padding:120px var(--pad) 64px;animation:in .35s ease}
+.page[hidden]{display:none}
+@keyframes in{from{opacity:0}to{opacity:1}}
+
+/* home */
+#home:not([hidden]){display:flex;flex-direction:column;padding-bottom:40px}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1100px;width:100%;margin:0 auto}
+.hero h1{font-family:var(--display);font-weight:200;font-size:clamp(3.2rem,10vw,8.5rem);line-height:.95;letter-spacing:-.04em}
+.hero p{margin-top:32px;max-width:44ch;font-size:1.1rem;color:var(--muted)}
+.socials{display:flex;justify-content:center;gap:28px;padding-top:32px}
+.socials a{color:var(--muted);display:grid;place-items:center;width:28px;height:28px;transition:color .2s,transform .2s}
+.socials a:hover{color:var(--text);transform:translateY(-2px)}
+.socials svg{width:22px;height:22px;fill:currentColor}
+.socials svg.line{fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* work pages: one project per screen */
+.inner{max-width:1200px;margin:0 auto}
+.page h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.03em;line-height:1.1}
+.page.work{padding:0}
+.project{min-height:100svh;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;max-width:1600px;margin:0 auto;padding:calc(var(--hh) + 20px) var(--pad) 40px;scroll-snap-align:start}
+.project[hidden]{display:none}
+.project[data-flip="1"]{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.project[data-flip="1"] .media,.project[data-flip="1"] .carousel{order:2}
+.media{position:relative;display:block;width:100%;height:calc(100svh - var(--hh) - 80px);overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:4px;transition:border-color .25s}
+button.media{cursor:pointer}
+button.media:hover{border-color:#41454e}
+.media img{display:block;width:100%;height:100%;object-fit:cover}
+.phlabel{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.95rem}
+.media iframe{display:block;width:100%;height:100%;border:0}
+.media.embed{height:auto;aspect-ratio:16/9;width:min(100%,calc((100svh - var(--hh) - 80px) * 16 / 9));justify-self:center}
+/* visual works: the frame hugs the image instead of cropping it */
+.media.fit{height:auto;width:fit-content;max-width:100%;justify-self:center;background:none}
+.media.fit img{width:auto;height:auto;max-width:100%;max-height:calc(100svh - var(--hh) - 80px);object-fit:contain}
+.note{margin-top:10px;color:var(--muted)}
+.desc{margin-top:24px;max-width:40ch;color:#c9c6c0}
+.acts{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px}
+.act,.acts a{border-bottom:1px solid var(--muted);padding-bottom:2px;transition:border-color .2s}
+.act:hover,.acts a:hover{border-color:var(--text)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.about p{margin-top:20px;max-width:56ch;color:#c9c6c0}
+.portrait{aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.contact{margin-top:32px}
+.contact a{border-bottom:1px solid var(--muted);padding-bottom:2px;transition:border-color .2s}
+.contact a:hover{border-color:var(--text)}
+
+/* carousel (games) */
+.carousel{position:relative;width:100%;height:calc(100svh - var(--hh) - 80px);overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;display:block;padding:0;border:0;overflow:hidden;scroll-snap-align:start}
+button.slide{cursor:zoom-in}
+.slide img{display:block;width:100%;height:100%;object-fit:cover}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(11,12,15,.7);border:1px solid rgba(236,233,228,.25);transition:border-color .2s}
+.arrow:hover{border-color:var(--text)}
+.arrow.prev{left:14px}
+.arrow.next{right:14px}
+.arrow svg{width:18px;height:18px;fill:none;stroke:var(--text);stroke-width:1.8}
+.dots{position:absolute;bottom:16px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:10px}
+.dots button{width:8px;height:8px;padding:0;border-radius:50%;background:rgba(236,233,228,.3)}
+.dots button[aria-current="true"]{background:var(--text)}
+
+/* extras */
+.facts{margin-top:44px;display:grid;gap:32px;max-width:56ch}
+.facts h3{font-family:var(--display);font-weight:400;font-size:1.05rem;margin-bottom:8px}
+.facts ul{list-style:none;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);color:#c9c6c0}
+.facts li span{color:var(--muted);white-space:nowrap}
+.vmeta p{margin-top:10px;color:#c9c6c0;max-width:70ch}
+.vmeta a{display:inline-block;margin-top:14px;border-bottom:1px solid var(--muted)}
+
+/* viewer */
+dialog{margin:auto;max-width:min(1100px,94vw);width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:0}
+dialog::backdrop{background:rgba(5,6,8,.85)}
+.vbody img,.vbody video{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
+.vbody iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vmeta{padding:16px 20px 20px}
+.vmeta b{font-weight:500}
+.vmeta span{display:block;color:var(--muted);font-size:.92rem}
+.close{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(11,12,15,.75);font-size:1.2rem;line-height:1}
+
+@media(max-width:800px){
+  header{padding-top:18px}
+  .page{padding-top:calc(var(--hh) + 16px)}
+  .about{grid-template-columns:1fr}
+  .portrait{max-width:320px}
+  .project,.project[data-flip="1"]{grid-template-columns:1fr;align-content:center;gap:24px}
+  .project[data-flip="1"] .media,.project[data-flip="1"] .carousel{order:0}
+  .media,.carousel{height:auto;aspect-ratio:4/3}
+  .media.fit{aspect-ratio:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#home">Owen Tzeng</a>
+  <nav aria-label="Main">
+    <a href="#games">Game Projects</a>
+    <a href="#videos">Video Projects</a>
+    <a href="#visual">Visual Portfolio</a>
+    <a href="#about">About Me</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page" id="home" data-title="Home">
+    <div class="hero">
+      <h1>Owen Tzeng</h1>
+      <p>Hi, my name is Owen. I'm an aspiring game designer.</p>
+    </div>
+    <div class="socials" aria-label="Social links">
+      <a href="https://youtube.com/@theRealWeirdling" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="https://linkedin.com/in/owen-tzeng" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a href="https://owenten.itch.io/" target="_blank" rel="noopener" aria-label="itch.io"><svg xmlns="http://www.w3.org/2000/svg" viewBox="68 70 504 504" style="transform:scale(1.08)"><path d="M135.9 98.8C114.2 111.7 71.4 160.8 71 173.7L71 195C71 222.1 96.3 245.8 119.2 245.8C146.8 245.8 169.7 223 169.7 195.8C169.7 222.9 191.9 245.8 219.5 245.8C247.1 245.8 268.5 223 268.5 195.8C268.5 222.9 292.1 245.8 319.7 245.8L320.2 245.8C347.8 245.8 371.4 223 371.4 195.8C371.4 222.9 392.9 245.8 420.4 245.8C447.9 245.8 470.2 223 470.2 195.8C470.2 222.9 493.2 245.8 520.7 245.8C543.7 245.8 569 222 569 195L569 173.7C568.6 160.8 525.8 111.6 504.1 98.7C436.7 96.4 389.9 96 320.1 96C250.3 96 155.1 97.1 135.9 98.8zM268.2 233.2C246.2 271.6 190.3 271.9 168.4 233.4C155.2 256.5 125.2 265.5 112.4 261.1C108.5 301.3 98.7 498.2 130.1 530.3C210.1 549 432.2 548.4 509.9 530.3C541.5 498 531.2 298.3 527.6 261.1C514.7 265.5 484.7 256.5 471.6 233.4C449.6 271.9 393.8 271.5 371.8 233.2C364.7 245.7 348.8 262.1 320 262.1C309.6 262.4 299.2 259.9 290.1 254.8C281 249.7 273.4 242.2 268.2 233.2L268.2 233.2zM226.6 287C243.1 287 257.7 287 275.8 306.8C305.1 303.8 334.7 303.8 364 306.8C382.2 287.1 396.8 287.1 413.2 287.1C465.5 287.1 478.4 364.6 497.1 431.5C514.4 493.7 491.6 495.2 463.1 495.2C421 493.6 397.6 463 397.6 432.4C358.3 438.8 295.7 441.2 242 432.4C242 463 218.7 493.6 176.5 495.2C148.1 495.1 125.3 493.6 142.6 431.5C161.3 364.5 174.2 287.1 226.5 287.1L226.5 287zM320 334.8C320 334.8 275.6 375.6 267.6 390L296.6 388.8L296.6 414.1C296.6 415.6 317.9 414.3 319.9 414.3C331.5 414.8 343.2 415.3 343.2 414.1L343.2 388.8L372.2 390C364.2 375.5 319.8 334.8 319.8 334.8L319.9 334.8z"/></svg></a>
+    </div>
+  </section>
+
+  <section class="page work" id="games" data-title="Game Projects" hidden>
+    <div data-list="games"></div>
+  </section>
+
+  <section class="page work" id="videos" data-title="Video Projects" hidden>
+    <div data-list="videos"></div>
+  </section>
+
+  <section class="page work" id="visual" data-title="Visual Portfolio" hidden>
+    <div data-list="visual"></div>
+  </section>
+
+  <section class="page" id="about" data-title="About Me" hidden>
+    <div class="inner about">
+      <div>
+        <h2>About Me</h2>
+        <p>Hello! My name is Owen Tzeng. My goal is to join the game industry and one day become a game designer. Video games draw from many disciplines, so I am always trying to expand my experience and branch out to different creative mediums. This website is how I will document my progress in these efforts, but it will also serve as a way to showcase them to others.</p>
+        <!--<p>Beyond creating art, I believe it is also equally necessary to engage with art. In Hideo Kojima's The Creative Gene, he says, "When you’re always exposing yourself to all the diverse things around you, taking the parts that catch at your interest and turning them around and around in your mind, and then bringing that into form and putting it out into the world—that’s how things are created." Actively engaging with new genres of games, movies, and art is a great way for me to challenge my ideas and create a deeper understanding of the creative process.</p>-->
+        <!--<div class="facts">
+          <div>
+            <h3>Skills</h3>
+            <ul>
+              <li>Game design and programming</li>
+              <li>Video editing and motion graphics</li>
+              <li>Photography and illustration</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Experience</h3>
+            <ul>
+              <li>Role or project, Company <span>2024 – Present</span></li>
+              <li>Role or project, Company <span>2022 – 2024</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Education</h3>
+            <ul>
+              <li>Degree or program, School <span>2020 – 2024</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul>
+              <li>GameMaker, Premiere Pro, Photoshop, Blender</li>
+            </ul> 
+          </div>
+        </div> -->
+        <!--<p class="contact"><a href="mailto:nope@gmail.com">test@gmail.com</a></p>-->
+      </div>
+      <!-- <div class="portrait"><img src="images/portrait.jpg" alt="Owen Tzeng">  </div>-->
+    </div>
+  </section>
+</main>
+
+<dialog id="viewer" aria-label="Project viewer">
+  <button class="close" aria-label="Close">&times;</button>
+  <div class="vbody"></div>
+  <div class="vmeta"></div>
+</dialog>
+
+<script>
+/* ---------- EDIT YOUR WORK HERE ----------
+   Each item: title, note (optional), desc (optional), link + linkLabel (optional), and any of:
+   shots: ["images/a.jpg","images/b.jpg"]  (games only: screenshots for the carousel)
+   thumb: "images/photo.jpg"   (image; for the Visual Portfolio this is the picture itself)
+   yt:    "https://youtu.be/XXXXXXXXXXX" or just the 11-character ID  (video projects: embedded on the page)
+   embed: "https://player.vimeo.com/video/123456789"  (any other site's embed URL)
+   Items with no media show a placeholder.                                    */
+const WORK = {
+  games: [
+    { title: "Monoculture", 
+     note: "First-Person Shooter · Unity · Solo", 
+     desc: "Monoculture is a 3D first person farming game where you shoot and kill enemies to harvest crops. This was a submission to the 2026 Games for Change Student Challenge. Awarded a Digital Game Design microcredential from Arizona State University.", 
+     shots: [
+        "images/games/monoculture1.jpg",
+        "images/games/monoculture2.jpg",
+        "images/games/monoculture3.jpg"
+    ],
+     link: "https://owenten.itch.io/monoculture", 
+     linkLabel: "Play on itch.io",
+    },
+    { title: "Supply Run", 
+     note: "Survival-Exploration · GameMaker · Team of 2", 
+     desc: "Supply Run is a 2D survival exploration game created over the course of a week as the final project for the game development class in the NYU Tisch Summer High School Game Design Program. I worked on the design, mechanics, and some of the art for the game.", 
+     shots: [
+        "images/games/supplyrun1.png",
+        "images/games/supplyrun2.png",
+        "images/games/supplyrun3.png"
+    ],
+     link: "https://nyugc.itch.io/supplyrun", 
+     linkLabel: "Play on itch.io" },
+    { title: "Froot Loop Attack", 
+     note: "Tower Defense · Unity · Solo", 
+     desc: "Froot Loop Attack is a 2D arcade tower defense game created for the Game Maker's Toolkit Game Jam 2025. The jam's theme was 'Loop'.", 
+     shots: [
+        "images/games/frootloop1.png",
+        "images/games/frootloop2.png",
+        "images/games/frootloop3.png"
+    ],
+     link: "https://owenten.itch.io/froot-loop-attack", 
+     linkLabel: "Play on itch.io" }
+  ],
+  videos: [
+    { title: "Gaming Rewind 2025", note: "Sizzle Reel", yt: "https://youtu.be/syAIUUXjbI0", desc: "Each year I make a year-in-review 'hype reel' to celebrate and recognize notable video games of the year. Not only are these rewinds a great way for me to reflect on a year of video games, but they also mark my progress in video editing over the years.", link: "https://youtube.com/playlist?list=PLNMo4SKWBZIJQc8JvcwA29XIraVUH8JI4&si=ZhziKFAmyKeR4kpl", linkLabel: "Gaming Rewind Playlist" },
+    { title: "The Legacy of Nintendo", note: "Visual Montage", yt: "https://youtu.be/3tP17nXVkQY?si=YJxDSDs37fXOak47", desc: "A short video montage of Nintendo's history recounted through various Nintendo games." },
+    { title: "Desolation", note: "Movie Trailer", yt: "https://youtu.be/KKYmTOMBJX8", desc: "A movie trailer for a 'movie concept' creating during a production class for school. This video features animation and CGI in Blender and post-processing and editing in Premiere Pro." },
+    { title: "The Most Immersive World in Gaming", note: "Video Essay", yt: "https://youtu.be/u7k0q2X_HHo?si=6tM50uknvWSi6tHQ", desc: "A game design video essay on the game Rain World (2017). This video breaks down the design and player experience of the game." }
+  ],
+  visual: [
+    { title: "Schism",   note: "Graphite pencils", thumb: "images/visual/schism.jpg" },
+    { title: "Sanctuary",   note: "Pen and ink", thumb: "images/visual/sanctuary.png" },
+    { title: "Perspective", note: "Graphite pencils, colored pencil", thumb: "images/visual/perspective.jpg" },
+    { title: "Symbiosis",  note: "Pen and ink, watercolor, acrylic paint", thumb: "images/visual/symbiosis.jpg" },
+    { title: "Temple",  note: "Photoshop, Blender", thumb: "images/visual/temple.png" },
+    { title: "Desolation",   note: "Blender, Premiere Pro", thumb: "images/visual/desolation.png" }
+  ]
+};
+
+const viewer = document.getElementById("viewer");
+const vbody = viewer.querySelector(".vbody");
+const vmeta = viewer.querySelector(".vmeta");
+
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function ytId(v){
+  const m = String(v || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : String(v || "").trim();
+}
+function embedUrl(it, autoplay){
+  if (it.embed) return it.embed;
+  if (it.yt) return `https://www.youtube-nocookie.com/embed/${ytId(it.yt)}` + (autoplay ? "?autoplay=1" : "");
+  return "";
+}
+
+function openItem(it){
+  const src = embedUrl(it, true);
+  vbody.innerHTML = src
+    ? `<iframe src="${esc(src)}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${esc(it.title)}"></iframe>`
+    : it.video
+      ? `<video src="${esc(it.video)}" controls autoplay playsinline></video>`
+      : it.thumb ? `<img src="${esc(it.thumb)}" alt="${esc(it.title)}">` : "";
+  vmeta.innerHTML = `<b>${esc(it.title)}</b>${it.note ? `<span>${esc(it.note)}</span>` : ""}`
+    + (it.desc ? `<p>${esc(it.desc)}</p>` : "")
+    + (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkLabel || "View project")}</a>` : "");
+  viewer.showModal();
+}
+function closeViewer(){ viewer.close(); }
+viewer.addEventListener("close", () => { vbody.innerHTML = ""; });
+viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
+viewer.querySelector(".close").addEventListener("click", closeViewer);
+
+function carousel(it){
+  const shots = it.shots || (it.thumb ? [it.thumb] : []);
+  const n = shots.length || 3;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wrap = document.createElement("div");
+  wrap.className = "carousel";
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-roledescription", "carousel");
+  wrap.setAttribute("aria-label", `${it.title} screenshots`);
+  const track = document.createElement("div");
+  track.className = "track";
+  track.tabIndex = 0;
+  for (let i = 0; i < n; i++) {
+    const src = shots[i];
+    const slide = document.createElement(src ? "button" : "div");
+    slide.className = "slide";
+    slide.setAttribute("aria-label", `Screenshot ${i + 1} of ${n}`);
+    slide.innerHTML = src
+      ? `<img src="${esc(src)}" alt="${esc(it.title)} screenshot ${i + 1}" loading="lazy">`
+      : `<span class="phlabel">Screenshot ${i + 1} of ${n}</span>`;
+    if (src) slide.addEventListener("click", () => openItem({ title: it.title, note: it.note, desc: it.desc, thumb: src }));
+    track.appendChild(slide);
+  }
+  wrap.appendChild(track);
+  if (n > 1) {
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const goTo = i => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    const arrow = (cls, label, d) => {
+      const b = document.createElement("button");
+      b.className = "arrow " + cls;
+      b.setAttribute("aria-label", label);
+      b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+      b.addEventListener("click", () => goTo(current() + (cls === "next" ? 1 : -1)));
+      return b;
+    };
+    wrap.append(arrow("prev", "Previous screenshot", "M15 5l-7 7 7 7"), arrow("next", "Next screenshot", "M9 5l7 7-7 7"));
+    const dots = document.createElement("div");
+    dots.className = "dots";
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement("button");
+      d.setAttribute("aria-label", `Go to screenshot ${i + 1}`);
+      d.addEventListener("click", () => goTo(i));
+      dots.appendChild(d);
+    }
+    wrap.appendChild(dots);
+    const sync = () => dots.querySelectorAll("button").forEach((d, i) => d.setAttribute("aria-current", i === current()));
+    track.addEventListener("scroll", sync);
+    wrap.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") goTo(current() - 1);
+      if (e.key === "ArrowRight") goTo(current() + 1);
+    });
+    sync();
+  }
+  return wrap;
+}
+
+function stripe(box){
+  let i = 0;
+  box.querySelectorAll(".project:not([hidden])").forEach(p => { p.dataset.flip = i++ % 2; });
+}
+
+document.querySelectorAll("[data-list]").forEach(box => {
+  const key = box.dataset.list, isVideo = key === "videos", isGame = key === "games", isVisual = key === "visual";
+  const label = isVideo ? "Video placeholder" : isGame ? "Screenshot placeholder" : "Image placeholder";
+  (WORK[key] || []).forEach(it => {
+    const embedSrc = isVideo ? embedUrl(it) : "";
+    const canOpen = isGame ? (it.yt || it.video) : isVideo ? (!embedSrc && (it.video || it.thumb)) : (it.yt || it.video || it.thumb);
+    const tag = canOpen ? "button" : "div";
+    const fit = isVisual && it.thumb;
+    const sec = document.createElement("article");
+    sec.className = "project";
+    const media = embedSrc
+      ? `<iframe src="${esc(embedSrc)}" title="${esc(it.title)}" loading="lazy" allow="accelerometer; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+      : it.thumb ? `<img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy">` : `<span class="phlabel">${label}</span>`;
+    sec.innerHTML =
+      `<${tag} class="media${embedSrc ? " embed" : ""}${fit ? " fit" : ""}"${canOpen ? ` aria-label="Open ${esc(it.title)}"` : ""}>${media}</${tag}>`
+      + `<div class="info"><h2>${esc(it.title)}</h2>`
+      + (it.note ? `<p class="note">${esc(it.note)}</p>` : "")
+      + (it.desc ? `<p class="desc">${esc(it.desc)}</p>` : "")
+      + `<div class="acts">`
+      + (canOpen ? `<button class="act" data-open>${it.yt || it.video ? (isGame ? "Watch trailer" : "Play video") : "View full size"}</button>` : "")
+      + (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkLabel || "View project")}</a>` : "")
+      + `</div></div>`;
+    if (isGame) sec.querySelector(".media").replaceWith(carousel(it));
+    sec.querySelectorAll(canOpen ? ".media, [data-open]" : "[data-open]").forEach(el => el.addEventListener("click", () => openItem(it)));
+    box.appendChild(sec);
+  });
+  stripe(box);
+});
+
+/* ---------- routing ---------- */
+const pages = [...document.querySelectorAll(".page")];
+const links = [...document.querySelectorAll("header a")];
+const NAME = document.querySelector(".brand").textContent;
+
+function route(){
+  const id = location.hash.slice(1);
+  const page = pages.find(p => p.id === id) || pages[0];
+  pages.forEach(p => p.hidden = p !== page);
+  links.forEach(a => a.getAttribute("href") === "#" + page.id
+    ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = page.id === "home" ? NAME : `${page.dataset.title} · ${NAME}`;
+  window.scrollTo(0, 0);
+}
+const header = document.querySelector("header");
+const setHH = () => document.documentElement.style.setProperty("--hh", header.offsetHeight + "px");
+setHH();
+addEventListener("resize", setHH);
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
